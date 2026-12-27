@@ -10,6 +10,14 @@ keep one copy of every distinct line of a UTF-8 text file — the copy at
 its last occurrence — in order of those last occurrences, byte-exactly,
 with as little CPU time as possible.
 
+The key idea is to read the file from the end towards the start: the
+first time a line shows up during that backward walk is, by
+definition, its last occurrence in the file, so that copy is the one
+to keep and every earlier copy can be dropped. Working on the raw
+bytes instead of decoded text keeps the result byte-exact — nothing
+is normalised, re-encoded, or trimmed, so the surviving lines come
+out exactly as they went in.
+
 ## How it works
 
 `main.ts` (Node 22, built-in modules only) reads the single file in
